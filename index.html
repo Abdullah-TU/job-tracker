@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" id="brandLabel">Job tracker</div>
+  <div class="nav-right">
+    <div id="langToggle"></div>
+    <a href="admin.html" class="btn ghost" style="padding:0.5rem 1rem; font-size:0.72rem;">Admin</a>
+  </div>
+</nav>
+
+<main>
+  <div class="eyebrow" id="eyebrow">Tracking</div>
+  <h1 class="title" id="heroTitle">Track your repair</h1>
+  <p class="subtitle" id="heroSub">Enter the tracking code you received to see live progress on your device.</p>
+
+  <div class="search-row">
+    <input type="text" id="codeInput" placeholder="e.g. SLO-1023" autocomplete="off">
+    <button class="btn" id="trackBtn">Track</button>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <p class="hint-text" id="dataNotice"></p>
+</main>
+
+<footer>Job tracker · <span id="footYear"></span></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="strings.js"></script>
+<script src="customer.js"></script>
+</body>
+</html>

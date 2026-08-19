@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Job tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" id="brandLabel">Admin</div>
+  <div class="nav-right">
+    <div id="langToggle"></div>
+    <a href="index.html" class="btn ghost" style="padding:0.5rem 1rem; font-size:0.72rem;" id="backLink">Customer view</a>
+  </div>
+</nav>
+
+<main>
+
+  <div id="loginView">
+    <div class="eyebrow" id="eyebrow">Admin</div>
+    <h1 class="title" id="heroTitle">Admin panel</h1>
+    <p class="subtitle" id="heroSub">Sign in to update job progress.</p>
+    <div class="card" style="max-width:360px;">
+      <div class="field-row">
+        <label class="field-label" id="emailLabel">Email</label>
+        <input type="email" id="emailInput" autocomplete="username">
+      </div>
+      <div class="field-row">
+        <label class="field-label" id="passLabel">Password</label>
+        <input type="password" id="passInput" autocomplete="current-password">
+      </div>
+      <button class="btn" id="loginBtn" style="width:100%;">Sign in</button>
+      <p class="error-text" id="loginError" style="display:none;"></p>
+    </div>
+  </div>
+
+  <div id="adminView" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <div>
+        <div class="eyebrow" id="eyebrow2">Admin</div>
+        <h1 class="title" style="font-size:1.6rem; margin-bottom:0;" id="heroTitle2">Jobs</h1>
+      </div>
+      <button class="btn ghost" id="logoutBtn" style="font-size:0.75rem; padding:0.5rem 1rem;">Sign out</button>
+    </div>
+
+    <div class="admin-grid">
+      <div>
+        <div id="jobList" class="job-list"></div>
+        <div id="newJobForm" class="card" style="display:none; padding:1rem;">
+          <div class="field-row">
+            <input type="text" id="newCode" placeholder="job code">
+          </div>
+          <div class="field-row">
+            <input type="text" id="newName" placeholder="customer name">
+          </div>
+          <div class="field-row">
+            <input type="text" id="newDevice" placeholder="device / issue">
+          </div>
+          <p class="error-text" id="newJobError" style="display:none;"></p>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn" id="createJobBtn" style="flex:1; font-size:0.78rem;">Create</button>
+            <button class="btn ghost" id="cancelNewJobBtn" style="font-size:0.78rem;">Cancel</button>
+          </div>
+        </div>
+        <button class="btn ghost" id="showNewJobBtn" style="width:100%;">+ New job</button>
+      </div>
+
+      <div id="jobDetail">
+        <p class="hint-text" id="selectHint">Select a job on the left, or create a new one.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Job tracker — admin · <span id="footYear"></span></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="strings.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
